@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Gestión de Estaciones{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2>Gestión de Estaciones</h2>
+    </div>
+    <div class="col-auto">
+        <form method="post" action="{% url 'admin_regenerar_qrs' %}" class="d-inline" 
+              onsubmit="return confirm('¿Regenerar todos los códigos QR con la IP actual?');">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-warning me-2" style="min-width: 180px;">
+                <i class="fas fa-sync-alt"></i> Regenerar QRs
+            </button>
+        </form>
+        <a href="{% url 'admin_estacion_crear' %}" class="btn btn-success" style="min-width: 180px;">
+            <i class="fas fa-plus"></i> Nueva Estación
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-list"></i> Listado de Estaciones
+    </div>
+    <div class="card-body">
+        {% if estaciones %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th class="text-center">Preguntas</th>
+                        <th class="text-center">Estado</th>
+                        <th class="text-center">Código QR</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for estacion in estaciones %}
+                    <tr>
+                        <td><strong>{{ estacion.nombre }}</strong></td>
+                        <td>{{ estacion.descripcion|truncatewords:10 }}</td>
+                        <td class="text-center">
+                            <span class="badge bg-info">{{ estacion.num_preguntas }}</span>
+                        </td>
+                        <td class="text-center">
+                            {% if estacion.activa %}
+                                <span class="badge bg-success">Activa</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Inactiva</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            {% if estacion.codigoQR %}
+                                <a href="{% url 'admin_estacion_qr' estacion.id %}" 
+                                   class="btn btn-sm btn-outline-secondary" target="_blank">
+                                    <i class="fas fa-download"></i> Descargar
+                                </a>
+                            {% else %}
+                                <span class="text-muted">Sin QR</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <a href="{% url 'admin_estacion_editar' estacion.id %}" 
+                               class="btn btn-sm btn-primary" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{% url 'admin_estacion_eliminar' estacion.id %}" 
+                               class="btn btn-sm btn-danger" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center text-muted py-5">
+            <i class="fas fa-inbox fa-4x mb-3"></i>
+            <h4>No hay estaciones creadas</h4>
+            <p>Comienza creando tu primera estación</p>
+            <a href="{% url 'admin_estacion_crear' %}" class="btn btn-primary mt-3">
+                <i class="fas fa-plus"></i> Crear Primera Estación
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

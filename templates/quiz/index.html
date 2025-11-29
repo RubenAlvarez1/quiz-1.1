@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Acceso Administrativo - Quiz Centro de Visitantes{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+        <div class="card">
+            <div class="card-body py-5">
+                <i class="fas fa-qrcode fa-5x text-primary mb-4"></i>
+                <h2 class="mb-3">Quiz Interactivo del Centro de Visitantes</h2>
+                <p class="lead mb-4">
+                    Los visitantes acceden al quiz escaneando los códigos QR ubicados en cada estación del centro de visitantes.
+                </p>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    Si eres administrador, accede al panel de gestión
+                </div>
+                
+                <a href="{% url 'admin_login' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-lock"></i> Acceso Administrativo
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

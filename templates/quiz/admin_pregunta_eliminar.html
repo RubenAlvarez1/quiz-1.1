@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar Pregunta{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col text-center">
+        <h2>Eliminar Pregunta</h2>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <i class="fas fa-trash-alt"></i> Confirmar Eliminación
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>¡Atención!</strong> Esta acción no se puede deshacer.
+                </div>
+                
+                <h5 class="mb-3">¿Estás seguro de que deseas eliminar esta pregunta?</h5>
+                
+                <div class="bg-light p-3 rounded mb-4">
+                    <h6><strong>{{ pregunta.texto }}</strong></h6>
+                    <p class="mb-2"><span class="badge bg-primary">{{ pregunta.estacion.nombre }}</span></p>
+                    <p class="mb-0">
+                        <small class="text-muted">
+                            {{ pregunta.opciones.count }} opciones | {{ pregunta.puntos }} puntos
+                        </small>
+                    </p>
+                </div>
+                
+                <div class="alert alert-danger">
+                    Se eliminarán también:
+                    <ul class="mb-0">
+                        <li>Todas las opciones de respuesta</li>
+                        <li>Respuestas de usuarios asociadas</li>
+                    </ul>
+                </div>
+                
+                <h5 class="mb-3">Confirmación Requerida</h5>
+                <p>Para continuar, escribe <strong>ELIMINAR</strong> en el campo siguiente:</p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <input type="text" 
+                               name="confirmacion" 
+                               class="form-control form-control-lg" 
+                               placeholder="Escribe ELIMINAR aquí" 
+                               required
+                               autocomplete="off">
+                        <small class="text-muted">Debe coincidir exactamente: ELIMINAR</small>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Sí, Eliminar
+                        </button>
+                        {% if from_estacion %}
+                        <a href="{% url 'admin_estacion_editar' pregunta.estacion.id %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Cancelar
+                        </a>
+                        {% else %}
+                        <a href="{% url 'admin_preguntas' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Cancelar
+                        </a>
+                        {% endif %}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

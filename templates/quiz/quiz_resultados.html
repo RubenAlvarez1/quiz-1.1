@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Resultados - Quiz{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header text-center">
+                <i class="fas fa-trophy"></i> Resultados del Quiz
+            </div>
+            <div class="card-body p-5 text-center">
+                <h2 class="mb-4">¡Quiz Completado!</h2>
+                <h4 class="text-muted mb-5">{{ estacion.nombre }}</h4>
+                
+                <!-- Estadísticas -->
+                <div class="row mb-5">
+                    <div class="col-md-3 mb-3">
+                        <div class="p-4 bg-light rounded">
+                            <i class="fas fa-question-circle fa-2x text-primary mb-2"></i>
+                            <h3>{{ total_preguntas }}</h3>
+                            <small class="text-muted">Preguntas</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="p-4 bg-light rounded">
+                            <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                            <h3>{{ aciertos }}</h3>
+                            <small class="text-muted">Correctas</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="p-4 bg-light rounded">
+                            <i class="fas fa-star fa-2x text-warning mb-2"></i>
+                            <h3>{{ puntaje_estacion }}</h3>
+                            <small class="text-muted">Puntos Estación</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="p-4 bg-light rounded">
+                            <i class="fas fa-percent fa-2x text-info mb-2"></i>
+                            <h3>{{ porcentaje }}%</h3>
+                            <small class="text-muted">Precisión</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Puntaje Total -->
+                <div class="alert alert-success mb-4">
+                    <h4><i class="fas fa-trophy"></i> Puntaje Total: <strong>{{ puntaje_total }}</strong> puntos</h4>
+                    <p class="mb-0">Jugador: <strong>{{ usuario.nombreUsuario }}</strong></p>
+                </div>
+                
+                <!-- Mensaje motivacional -->
+                {% if porcentaje == 100 %}
+                <div class="mb-4">
+                    <h3 class="text-success">¡Perfecto! 🎉</h3>
+                    <p class="lead">Has respondido todas las preguntas correctamente</p>
+                </div>
+                {% elif porcentaje >= 70 %}
+                <div class="mb-4">
+                    <h3 class="text-primary">¡Excelente trabajo! 👏</h3>
+                    <p class="lead">Demuestras un gran conocimiento</p>
+                </div>
+                {% elif porcentaje >= 50 %}
+                <div class="mb-4">
+                    <h3 class="text-info">¡Buen intento! 👍</h3>
+                    <p class="lead">Sigue aprendiendo y mejorando</p>
+                </div>
+                {% else %}
+                <div class="mb-4">
+                    <h3 class="text-warning">¡Sigue intentando! 💪</h3>
+                    <p class="lead">Cada intento es una oportunidad de aprender más</p>
+                </div>
+                {% endif %}
+                
+                <!-- Botones -->
+                <div class="d-grid gap-2 mb-4">
+                    <a href="{% url 'quiz_estacion' estacion.id %}" class="btn btn-warning btn-lg">
+                        <i class="fas fa-redo"></i> Volver a Intentar
+                    </a>
+                    <a href="{% url 'leaderboard_publico' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-trophy"></i> Ver Tabla de Clasificación
+                    </a>
+                </div>
+                
+                <!-- Mensaje final -->
+                <div class="alert alert-info">
+                    <i class="fas fa-qrcode fa-2x mb-2"></i>
+                    <h5>¡Quiz Completado!</h5>
+                    <p class="mb-0">
+                        Escanea otro código QR en una estación diferente para continuar explorando el centro de visitantes y sumar más puntos.
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <p class="text-muted">
+                        <small>Tu puntaje se ha guardado automáticamente</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

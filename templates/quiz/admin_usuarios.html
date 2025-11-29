@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Usuarios{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center justify-content-center position-relative">
+    <div class="col-auto">
+        <h2 class="mb-0">Usuarios del Sistema</h2>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-list"></i> Listado de Usuarios ({{ total_usuarios }})
+    </div>
+    <div class="card-body">
+        {% if usuarios %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre de Usuario</th>
+                        <th>Puntaje Total</th>
+                        <th>Fecha de Registro</th>
+                        <th>Sesiones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for usuario in usuarios %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>
+                            <strong>{{ usuario.nombreUsuario }}</strong>
+                        </td>
+                        <td>
+                            <span class="badge bg-primary">{{ usuario.puntajeTotal }} pts</span>
+                        </td>
+                        <td>
+                            {{ usuario.fechaRegistro|date:"d/m/Y H:i" }}
+                        </td>
+                        <td>
+                            <span class="badge bg-info">{{ usuario.sesiones.count }}</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center text-muted py-5">
+            <i class="fas fa-users fa-4x mb-3"></i>
+            <h4>No hay usuarios registrados</h4>
+            <p>Los usuarios aparecerán aquí cuando se registren escaneando los códigos QR</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="text-end mt-3">
+    <a href="{% url 'admin_usuarios_limpiar' %}" class="btn btn-danger">
+        <i class="fas fa-users-slash"></i> Limpiar Usuarios
+    </a>
+</div>
+
+{% if usuarios %}
+<div class="card mt-3">
+    <div class="card-header bg-info text-white">
+        <i class="fas fa-info-circle"></i> Información
+    </div>
+    <div class="card-body">
+        <p class="mb-2">
+            <strong>Total de usuarios:</strong> {{ total_usuarios }}
+        </p>
+        <p class="mb-0">
+            Los usuarios se crean cuando los visitantes escanean el código QR de una estación y se registran.
+            Cada usuario puede participar en múltiples sesiones de quiz.
+        </p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}Limpiar Usuarios{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col text-center">
+        <h2>Limpiar Usuarios</h2>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-warning">
+            <div class="card-header bg-warning text-white">
+                <i class="fas fa-users-slash"></i> Confirmar Limpieza Total de Usuarios
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle fa-3x float-start me-3"></i>
+                    <h5 class="alert-heading">¡ADVERTENCIA MÁXIMA!</h5>
+                    <p class="mb-0">
+                        Esta acción eliminará <strong>PERMANENTEMENTE</strong>:
+                    </p>
+                </div>
+                
+                <div class="row text-center mb-4">
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="card bg-danger text-white">
+                            <div class="card-body">
+                                <i class="fas fa-users fa-3x mb-2"></i>
+                                <h3>{{ total_usuarios }}</h3>
+                                <small>Usuarios</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="card bg-danger text-white">
+                            <div class="card-body">
+                                <i class="fas fa-gamepad fa-3x mb-2"></i>
+                                <h3>{{ total_sesiones }}</h3>
+                                <small>Sesiones</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="card bg-danger text-white">
+                            <div class="card-body">
+                                <i class="fas fa-clipboard-check fa-3x mb-2"></i>
+                                <h3>{{ total_respuestas }}</h3>
+                                <small>Respuestas</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="card bg-danger text-white">
+                            <div class="card-body">
+                                <i class="fas fa-trophy fa-3x mb-2"></i>
+                                <h3>{{ total_leaderboard }}</h3>
+                                <small>Registros Leaderboard</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-lightbulb"></i>
+                    <strong>¿Por qué limpiar usuarios?</strong>
+                    <ul class="mb-0 mt-2">
+                        <li><strong>Liberar nombres de usuario:</strong> Los visitantes podrán reutilizar nombres que ya fueron tomados</li>
+                        <li><strong>Resetear el sistema completamente:</strong> Iniciar desde cero con todos los datos limpios</li>
+                        <li><strong>Eventos temporales:</strong> Limpiar después de eventos especiales o períodos de prueba</li>
+                    </ul>
+                </div>
+                
+                <div class="alert alert-danger">
+                    <i class="fas fa-ban"></i>
+                    <strong>ESTA OPERACIÓN ES COMPLETAMENTE IRREVERSIBLE.</strong><br>
+                    No hay forma de recuperar los datos después de la eliminación.
+                </div>
+                
+                <hr>
+                
+                <h5 class="mb-3">Confirmación Requerida</h5>
+                <p>Para continuar con la eliminación total, escribe <strong>ELIMINAR</strong> en el campo siguiente:</p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <input type="text" 
+                               name="confirmacion" 
+                               class="form-control form-control-lg" 
+                               placeholder="Escribe ELIMINAR aquí" 
+                               required
+                               autocomplete="off">
+                        <small class="text-muted">Debe coincidir exactamente: ELIMINAR</small>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            <i class="fas fa-trash-alt"></i> Sí, Eliminar Todos los Usuarios
+                        </button>
+                        <a href="{% url 'admin_usuarios' %}" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-arrow-left"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header bg-info text-white">
+                <i class="fas fa-question-circle"></i> ¿Solo quieres resetear puntajes?
+            </div>
+            <div class="card-body">
+                <p>
+                    Si solo deseas limpiar el leaderboard y resetear los puntajes a cero (pero mantener los usuarios para que 
+                    <strong>NO</strong> se puedan reutilizar sus nombres), usa la opción:
+                </p>
+                <a href="{% url 'admin_leaderboard_limpiar' %}" class="btn btn-danger">
+                    <i class="fas fa-broom"></i> Limpiar solo Leaderboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

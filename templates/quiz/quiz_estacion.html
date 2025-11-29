@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ estacion.nombre }} - Quiz{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header text-center">
+                <i class="fas fa-map-marker-alt"></i> {{ estacion.nombre }}
+            </div>
+            <div class="card-body p-5 text-center">
+                <h3 class="mb-4">{{ estacion.nombre }}</h3>
+                <p class="lead mb-4">{{ estacion.descripcion }}</p>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>{{ total_preguntas }}</strong> preguntas te esperan en esta estación
+                </div>
+                
+                <div class="row text-center my-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 bg-light rounded">
+                            <i class="fas fa-user fa-2x text-primary mb-2"></i>
+                            <h5>{{ usuario.nombreUsuario }}</h5>
+                            <small class="text-muted">Jugador</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 bg-light rounded">
+                            <i class="fas fa-star fa-2x text-warning mb-2"></i>
+                            <h5>{{ usuario.puntajeTotal }}</h5>
+                            <small class="text-muted">Puntos Totales</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-3">
+                    <a href="{% url 'quiz_pregunta' estacion.id 1 %}" class="btn btn-success btn-lg">
+                        <i class="fas fa-play"></i> Comenzar Quiz
+                    </a>
+                    <a href="{% url 'leaderboard_publico' %}" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-trophy"></i> Ver Tabla de Clasificación
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Registro - Quiz Centro de Visitantes{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <img src="{% static 'images/quibar.png' %}" alt="Quibar" class="mb-3 quibar-bounce" style="max-width: 200px; height: auto;">
+                    <h4>¡Bienvenido a {{ estacion.nombre }}!</h4>
+                    <p class="text-muted">Para comenzar el quiz, necesitamos saber tu nombre</p>
+                </div>
+                
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        {{ form.nombreUsuario.label_tag }}
+                        {{ form.nombreUsuario }}
+                        {% if form.nombreUsuario.errors %}
+                            <div class="text-danger mt-2">
+                                {{ form.nombreUsuario.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-arrow-right"></i> Continuar
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <small class="text-muted">
+                        <i class="fas fa-qrcode"></i> Llegaste aquí escaneando un código QR
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.quibar-bounce {
+    animation: bounce 2s ease-in-out infinite;
+}
+</style>
+{% endblock %}

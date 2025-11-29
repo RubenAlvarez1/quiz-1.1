@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Leaderboard{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center justify-content-center position-relative">
+    <div class="col-auto">
+        <h2 class="mb-0">Leaderboard - Top 10</h2>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-medal"></i> Mejores Puntajes
+    </div>
+    <div class="card-body">
+        {% if leaderboard %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th width="80">Posición</th>
+                        <th>Usuario</th>
+                        <th>Puntaje</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entrada in leaderboard %}
+                    <tr>
+                        <td>
+                            <div class="leaderboard-position position-{% if entrada.posicion <= 3 %}{{ entrada.posicion }}{% else %}other{% endif %}">
+                                {{ entrada.posicion }}
+                            </div>
+                        </td>
+                        <td>
+                            <strong>{{ entrada.usuario.nombreUsuario }}</strong>
+                        </td>
+                        <td>
+                            <h5 class="mb-0">
+                                <span class="badge bg-warning text-dark">
+                                    {{ entrada.usuario.puntajeTotal }} pts
+                                </span>
+                            </h5>
+                        </td>
+                        <td>
+                            {{ entrada.fecha|date:"d/m/Y H:i" }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center text-muted py-5">
+            <i class="fas fa-trophy fa-4x mb-3"></i>
+            <h4>El leaderboard está vacío</h4>
+            <p>Los puntajes aparecerán aquí cuando los visitantes completen el quiz</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="text-end mt-3">
+    <a href="{% url 'admin_leaderboard_limpiar' %}" class="btn btn-danger">
+        <i class="fas fa-broom"></i> Limpiar Leaderboard
+    </a>
+</div>
+
+{% if leaderboard %}
+<div class="card mt-3">
+    <div class="card-header bg-info text-white">
+        <i class="fas fa-info-circle"></i> Información
+    </div>
+    <div class="card-body">
+        <p class="mb-0">
+            El leaderboard muestra los 10 mejores puntajes de todos los tiempos. 
+            Se actualiza automáticamente después de cada quiz completado.
+        </p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

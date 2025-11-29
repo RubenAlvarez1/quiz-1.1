@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard Administrativo{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col text-center">
+        <h2>Panel de Administración</h2>
+    </div>
+</div>
+
+<!-- Estadísticas -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-map-marked-alt fa-3x text-primary mb-3"></i>
+                <h3>{{ total_estaciones }}</h3>
+                <p class="text-muted mb-0">Estaciones</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-question-circle fa-3x text-success mb-3"></i>
+                <h3>{{ total_preguntas }}</h3>
+                <p class="text-muted mb-0">Preguntas</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-users fa-3x text-warning mb-3"></i>
+                <h3>{{ total_usuarios }}</h3>
+                <p class="text-muted mb-0">Usuarios</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-gamepad fa-3x text-info mb-3"></i>
+                <h3>{{ total_sesiones }}</h3>
+                <p class="text-muted mb-0">Sesiones</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Accesos rápidos -->
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-header" style="background-color: #00bcd4; color: white;">
+                <i class="fas fa-map-marked-alt"></i> Gestión de Estaciones
+            </div>
+            <div class="card-body">
+                <p>Crea, edita y gestiona las estaciones del centro de visitantes. Genera códigos QR para cada estación.</p>
+                <a href="{% url 'admin_estaciones' %}" class="btn" style="background-color: #2196f3; color: white; border-radius: 25px;">
+                    <i class="fas fa-cog"></i> Gestionar Estaciones
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-header" style="background-color: #00bcd4; color: white;">
+                <i class="fas fa-trophy"></i> Leaderboard y Usuarios
+            </div>
+            <div class="card-body">
+                <p>Visualiza y gestiona el ranking de los mejores puntajes del sistema y administra los usuarios.</p>
+                <a href="{% url 'admin_leaderboard' %}" class="btn mb-2" style="background-color: #ffc107; color: #333; border-radius: 25px; font-weight: 600;">
+                    <i class="fas fa-medal"></i> Ver Leaderboard
+                </a>
+                <br>
+                <a href="{% url 'admin_usuarios' %}" class="btn" style="background-color: #00bcd4; color: white; border-radius: 25px;">
+                    <i class="fas fa-users"></i> Ver Usuarios
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Leaderboard -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-trophy"></i> Top 10 Mejores Puntajes
+            </div>
+            <div class="card-body">
+                {% if leaderboard %}
+                    <div class="row">
+                        {% for entrada in leaderboard %}
+                        <div class="col-md-6 mb-2">
+                            <div class="leaderboard-item">
+                                <div class="leaderboard-position position-{% if entrada.posicion <= 3 %}{{ entrada.posicion }}{% else %}other{% endif %}">
+                                    {{ entrada.posicion }}
+                                </div>
+                                <div class="flex-grow-1">
+                                    <strong>{{ entrada.usuario.nombreUsuario }}</strong>
+                                    <br>
+                                    <small class="text-muted">{{ entrada.fecha|date:"d/m/Y" }}</small>
+                                </div>
+                                <div class="text-end">
+                                    <strong class="text-primary">{{ entrada.usuario.puntajeTotal }}</strong>
+                                    <br>
+                                    <small class="text-muted">pts</small>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-3">
+                        <i class="fas fa-info-circle fa-2x mb-2"></i>
+                        <p>Aún no hay participantes en el leaderboard</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

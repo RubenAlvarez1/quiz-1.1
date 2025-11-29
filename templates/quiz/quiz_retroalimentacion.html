@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Retroalimentación - Quiz{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span><i class="fas fa-lightbulb"></i> Retroalimentación</span>
+                    <span class="badge bg-light text-dark">Pregunta {{ pregunta_numero }} / {{ total_preguntas }}</span>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <!-- Resultado -->
+                <div class="text-center mb-4">
+                    {% if correcta %}
+                    <div class="py-4">
+                        <img src="{% static 'images/quibar correcto.png' %}" alt="Quibar Correcto" class="mb-3 quibar-bounce" style="max-width: 200px; height: auto;">
+                        <h3 class="text-success">¡Correcto!</h3>
+                        <p class="lead">Has ganado <strong>{{ puntos }}</strong> puntos</p>
+                    </div>
+                    {% else %}
+                    <div class="py-4">
+                        <img src="{% static 'images/quibar incorrecto.png' %}" alt="Quibar Incorrecto" class="mb-3 quibar-bounce" style="max-width: 200px; height: auto;">
+                        <h3 class="text-danger">Incorrecto</h3>
+                        <p class="lead">No obtuviste puntos en esta pregunta</p>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Pregunta y opciones -->
+                <div class="mb-4 p-3 bg-light rounded">
+                    <h5 class="mb-3">{{ pregunta.texto }}</h5>
+                    
+                    {% if pregunta.imageURL %}
+                    <div class="text-center my-3">
+                        <img src="{{ pregunta.imageURL.url }}" alt="Imagen de pregunta" 
+                             class="img-fluid rounded" style="max-height: 250px;">
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Mensaje especial si se agotó el tiempo -->
+                {% if tiempo_agotado %}
+                <div class="alert alert-danger mb-4">
+                    <i class="fas fa-clock"></i> <strong>¡Tiempo agotado!</strong>
+                    <p class="mb-0">No respondiste a tiempo. La respuesta correcta era:</p>
+                </div>
+                {% endif %}
+                
+                <!-- Mostrar opciones con feedback -->
+                <div class="mb-4">
+                    {% for opcion in opciones %}
+                    <div class="option-card {% if opcion.esCorrecta %}correct{% elif opcion.id == opcion_seleccionada_id %}incorrect{% endif %} mb-2">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                {{ opcion.texto }}
+                            </div>
+                            {% if opcion.esCorrecta %}
+                                <i class="fas fa-check-circle fa-2x text-success"></i>
+                            {% elif opcion.id == opcion_seleccionada_id %}
+                                <i class="fas fa-times-circle fa-2x text-danger"></i>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <!-- Botón siguiente -->
+                <div class="d-grid gap-2">
+                    {% if es_ultima %}
+                    <a href="{% url 'quiz_resultados' estacion.id %}" class="btn btn-success btn-lg">
+                        <i class="fas fa-flag-checkered"></i> Ver Resultados Finales
+                    </a>
+                    {% else %}
+                    <a href="{% url 'quiz_pregunta' estacion.id pregunta_numero|add:'1' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-arrow-right"></i> Siguiente Pregunta
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.quibar-bounce {
+    animation: bounce 2s ease-in-out infinite;
+}
+</style>
+{% endblock %}

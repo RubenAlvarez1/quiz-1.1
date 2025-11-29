@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Tabla de Clasificación{% endblock %}
+
+{% block content %}
+<div class="leaderboard-container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card">
+            <div class="card-header text-center" style="background-color: white !important; color: black !important;">
+                <img src="{% static 'images/quibar trofeo.png' %}" alt="Quibar Trofeo" class="mb-3 quibar-bounce" style="max-width: 180px; height: auto;">
+                <h3 style="color: black !important;">Tabla de Clasificación</h3>
+                <p class="mb-0" style="color: black !important;">Mejores jugadores del centro de visitantes</p>
+            </div>
+            <div class="card-body p-4">
+                {% if usuarios %}
+                    <!-- Lista completa -->
+                    <h5 class="mb-3"><i class="fas fa-list-ol"></i> Clasificación General</h5>
+                    <div class="list-group">
+                        {% for usuario in usuarios %}
+                        <div class="leaderboard-item {% if forloop.counter <= 3 %}border border-warning{% endif %}">
+                            <div class="leaderboard-position {% if forloop.counter == 1 %}position-1{% elif forloop.counter == 2 %}position-2{% elif forloop.counter == 3 %}position-3{% else %}position-other{% endif %}">
+                                {{ forloop.counter }}
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="mb-0">
+                                    {{ usuario.nombreUsuario }}
+                                    {% if forloop.counter == 1 %}
+                                        <i class="fas fa-crown text-warning"></i>
+                                    {% elif forloop.counter == 2 %}
+                                        <i class="fas fa-medal text-secondary"></i>
+                                    {% elif forloop.counter == 3 %}
+                                        <i class="fas fa-medal" style="color: #CD7F32;"></i>
+                                    {% endif %}
+                                </h5>
+                            </div>
+                            <div class="text-end">
+                                <h4 class="mb-0">
+                                    <span class="badge {% if forloop.counter == 1 %}bg-warning text-dark{% elif forloop.counter <= 3 %}bg-secondary{% else %}bg-primary{% endif %}">
+                                        <i class="fas fa-star"></i> {{ usuario.puntajeTotal }}
+                                    </span>
+                                </h4>
+                                <small class="text-muted">puntos</small>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-5">
+                        <i class="fas fa-users fa-4x mb-3"></i>
+                        <h4>No hay jugadores registrados aún</h4>
+                        <p>Sé el primero en completar un quiz</p>
+                    </div>
+                {% endif %}
+                
+                <!-- Información adicional -->
+                <div class="alert alert-info mt-4">
+                    <i class="fas fa-info-circle"></i> <strong>¿Cómo subir en la clasificación?</strong>
+                    <p class="mb-0 mt-2">
+                        Completa más quizzes en diferentes estaciones del centro de visitantes para sumar puntos. 
+                        ¡Cada estación tiene preguntas diferentes que pondrán a prueba tus conocimientos!
+                    </p>
+                </div>
+                
+                <!-- Mensaje para continuar -->
+                <div class="text-center mt-4">
+                    <p class="text-muted mb-3">
+                        <i class="fas fa-qrcode"></i> Escanea un código QR en cualquier estación para comenzar o continuar
+                    </p>
+                    
+                    <!-- Botón volver -->
+                    <button onclick="history.back()" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Volver
+                    </button>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.quibar-bounce {
+    animation: bounce 2s ease-in-out infinite;
+}
+
+/* Contenedor con fondo blanco */
+.leaderboard-container {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 15px;
+    margin: 2rem auto;
+    max-width: 1200px;
+}
+
+.leaderboard-container .card {
+    background-color: white !important;
+    background: white !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.leaderboard-container .card-header {
+    background-color: white !important;
+    background: white !important;
+    border: none !important;
+    color: black !important;
+}
+
+.leaderboard-container .card-body {
+    background-color: white !important;
+    background: white !important;
+    color: black !important;
+}
+
+.leaderboard-container h3,
+.leaderboard-container h4,
+.leaderboard-container h5,
+.leaderboard-container p,
+.leaderboard-container small {
+    color: black !important;
+}
+
+.leaderboard-container .leaderboard-item {
+    background-color: #f8f9fa !important;
+    color: black !important;
+}
+
+.leaderboard-container .alert-info {
+    background-color: #e7f3ff !important;
+    border-color: #b3d9ff !important;
+    color: black !important;
+}
+</style>
+{% endblock %}

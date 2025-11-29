@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}Estadísticas{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2><i class="fas fa-chart-bar"></i> Estadísticas del Sistema</h2>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}" class="text-white">Dashboard</a></li>
+                <li class="breadcrumb-item active text-white">Estadísticas</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- Estadísticas Generales -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                <h2>{{ total_usuarios }}</h2>
+                <p class="text-muted mb-0">Usuarios Registrados</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="fas fa-gamepad fa-3x text-success mb-3"></i>
+                <h2>{{ total_sesiones }}</h2>
+                <p class="text-muted mb-0">Sesiones de Quiz</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="fas fa-check-circle fa-3x text-info mb-3"></i>
+                <h2>{{ total_respuestas }}</h2>
+                <p class="text-muted mb-0">Respuestas Totales</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="fas fa-map-marked-alt fa-3x text-warning mb-3"></i>
+                <h2>{{ total_estaciones }}</h2>
+                <p class="text-muted mb-0">Estaciones Activas</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Más Estadísticas -->
+<div class="row">
+    <div class="col-lg-6 mb-3">
+        <div class="card h-100">
+            <div class="card-header">
+                <i class="fas fa-question-circle"></i> Estadísticas de Preguntas
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Total de Preguntas:</span>
+                    <strong>{{ total_preguntas }}</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span>Promedio por Estación:</span>
+                    <strong>
+                        {% if total_estaciones > 0 %}
+                            {{ total_preguntas|floatformat:0|add:"0"|floatformat:0|add:"0"|floatformat:0 }}
+                        {% else %}
+                            0
+                        {% endif %}
+                    </strong>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6 mb-3">
+        <div class="card h-100">
+            <div class="card-header">
+                <i class="fas fa-fire"></i> Estación Más Popular
+            </div>
+            <div class="card-body">
+                {% if estacion_popular %}
+                <h4 class="text-primary">{{ estacion_popular.estacion__nombre }}</h4>
+                <p class="mb-0">
+                    <span class="badge bg-success">{{ estacion_popular.total }}</span> respuestas registradas
+                </p>
+                {% else %}
+                <p class="text-muted mb-0">No hay datos suficientes aún</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Información adicional -->
+<div class="card mt-3">
+    <div class="card-header bg-info text-white">
+        <i class="fas fa-info-circle"></i> Información del Sistema
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h6>Acerca de las Estadísticas</h6>
+                <p class="small mb-0">
+                    Las estadísticas se actualizan en tiempo real y reflejan toda la actividad del sistema 
+                    desde su inicio. Usa esta información para optimizar el contenido educativo y mejorar 
+                    la experiencia de los visitantes.
+                </p>
+            </div>
+            <div class="col-md-6">
+                <h6>Análisis de Datos</h6>
+                <p class="small mb-0">
+                    Monitorea qué estaciones generan más interacción para ajustar los recorridos guiados. 
+                    El número de sesiones indica el nivel de participación de los visitantes en el quiz.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

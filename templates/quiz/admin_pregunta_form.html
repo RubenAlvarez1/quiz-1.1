@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ accion }} Pregunta{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col text-center">
+        <h2>{{ accion }} Pregunta</h2>
+    </div>
+</div>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card mb-3">
+                <div class="card-header text-center">
+                    Datos de la Pregunta
+                </div>
+                <div class="card-body">
+                    {% if estacion_preseleccionada %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <strong>Estación:</strong> {{ estacion_preseleccionada.nombre }}
+                    </div>
+                    <input type="hidden" name="estacion" value="{{ estacion_preseleccionada.id }}">
+                    {% else %}
+                    <div class="mb-3">
+                        {{ form.estacion.label_tag }}
+                        {{ form.estacion }}
+                        {% if form.estacion.errors %}
+                            <div class="text-danger mt-2">{{ form.estacion.errors }}</div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="mb-3">
+                        {{ form.texto.label_tag }}
+                        {{ form.texto }}
+                        {% if form.texto.errors %}
+                            <div class="text-danger mt-2">{{ form.texto.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            {{ form.puntos.label_tag }}
+                            {{ form.puntos }}
+                            {% if form.puntos.errors %}
+                                <div class="text-danger mt-2">{{ form.puntos.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form.tiempoLimite.label_tag }}
+                            {{ form.tiempoLimite }}
+                            {% if form.tiempoLimite.errors %}
+                                <div class="text-danger mt-2">{{ form.tiempoLimite.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="form-check mt-4">
+                                {{ form.activa }}
+                                {{ form.activa.label_tag }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Opciones de Respuesta -->
+            <div class="card mb-3">
+                <div class="card-header text-center">
+                    Opciones de Respuesta
+                </div>
+                <div class="card-body">
+                    {{ formset.management_form }}
+                    
+                    <div id="opciones-container">
+                        {% for opcion_form in formset %}
+                        <div class="opcion-item card mb-3">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-9">
+                                        {{ opcion_form.texto.label_tag }}
+                                        {{ opcion_form.texto }}
+                                        <div style="display: none;">
+                                            {{ opcion_form.id }}
+                                            {{ opcion_form.DELETE }}
+                                        </div>
+                                        {% if opcion_form.texto.errors %}
+                                            <div class="text-danger">{{ opcion_form.texto.errors }}</div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">¿Es correcta?</label>
+                                        <div class="form-check">
+                                            <input type="radio" name="respuesta_correcta" value="{{ forloop.counter0 }}" 
+                                                   class="form-check-input radio-correcta" 
+                                                   id="radio_{{ forloop.counter0 }}"
+                                                   {% if opcion_form.esCorrecta.value %}checked{% endif %}>
+                                            <label class="form-check-label text-success fw-bold" for="radio_{{ forloop.counter0 }}">
+                                                <i class="fas fa-check-circle"></i> Correcta
+                                            </label>
+                                            <div style="display: none;">
+                                                {{ opcion_form.esCorrecta }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="fas fa-save"></i> Guardar Pregunta
+                </button>
+                {% if estacion_preseleccionada %}
+                <a href="{% url 'admin_estacion_editar' estacion_preseleccionada.id %}" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-times"></i> Cancelar
+                </a>
+                {% else %}
+                <a href="{% url 'admin_preguntas' %}" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-times"></i> Cancelar
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header bg-info text-white text-center">
+                    Consejos
+                </div>
+                <div class="card-body">
+                    <h6>Crear buenas preguntas:</h6>
+                    <ul class="small">
+                        <li>Sé claro y conciso</li>
+                        <li>Evita ambigüedades</li>
+                        <li>Asegúrate de que haya una respuesta correcta obvia</li>
+                        <li>Las opciones incorrectas deben ser plausibles</li>
+                    </ul>
+                    
+                    <hr>
+                    
+                    <h6>Puntos:</h6>
+                    <p class="small">
+                        Asigna más puntos a preguntas más difíciles. El puntaje recomendado es de 10 puntos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    
+    // Antes de enviar el formulario, sincronizar radios con checkboxes
+    form.addEventListener('submit', function(e) {
+        // Obtener todos los checkboxes y radios
+        const checkboxes = document.querySelectorAll('input[type="checkbox"][id*="-esCorrecta"]');
+        const radios = document.querySelectorAll('.radio-correcta');
+        
+        // Desmarcar todos los checkboxes primero
+        checkboxes.forEach(function(cb) {
+            cb.checked = false;
+        });
+        
+        // Marcar solo el checkbox que corresponde al radio seleccionado
+        radios.forEach(function(radio, index) {
+            if (radio.checked && checkboxes[index]) {
+                checkboxes[index].checked = true;
+            }
+        });
+    });
+    
+    // Inicializar: si hay un checkbox marcado, marcar el radio correspondiente
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id*="-esCorrecta"]');
+    const radios = document.querySelectorAll('.radio-correcta');
+    
+    checkboxes.forEach(function(cb, index) {
+        if (cb.checked && radios[index]) {
+            radios[index].checked = true;
+        }
+    });
+});
+</script>
+{% endblock %}

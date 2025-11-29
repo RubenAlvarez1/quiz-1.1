@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ accion }} Estación{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col text-center">
+        <h2>{{ accion }} Estación</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header text-center">
+                Formulario de Estación
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        {{ form.nombre.label_tag }}
+                        {{ form.nombre }}
+                        {% if form.nombre.errors %}
+                            <div class="text-danger mt-2">{{ form.nombre.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">
+                            Nombre descriptivo de la estación (ej: Fauna, Etnia, Historia)
+                        </small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.descripcion.label_tag }}
+                        {{ form.descripcion }}
+                        {% if form.descripcion.errors %}
+                            <div class="text-danger mt-2">{{ form.descripcion.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">
+                            Descripción temática de la estación
+                        </small>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        {{ form.activa }}
+                        {{ form.activa.label_tag }}
+                        {% if form.activa.errors %}
+                            <div class="text-danger mt-2">{{ form.activa.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Guardar
+                        </button>
+                        <a href="{% url 'admin_estaciones' %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        {% if estacion %}
+        <div class="card mt-3">
+            <div class="card-header bg-success text-white text-center">
+                Preguntas de esta Estación
+            </div>
+            <div class="card-body">
+                {% if estacion.preguntas.all %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Pregunta</th>
+                                    <th class="text-center">Tiempo Límite</th>
+                                    <th class="text-center">Opciones</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for pregunta in estacion.preguntas.all %}
+                                <tr>
+                                    <td>{{ pregunta.texto|truncatewords:10 }}</td>
+                                    <td class="text-center"><span class="badge bg-info">{{ pregunta.tiempoLimite }}s</span></td>
+                                    <td class="text-center"><span class="badge bg-secondary">{{ pregunta.opciones.count }}</span></td>
+                                    <td class="text-center">
+                                        <a href="{% url 'admin_pregunta_editar' pregunta.id %}?from_estacion=1" 
+                                           class="btn btn-sm btn-primary" title="Editar">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a href="{% url 'admin_pregunta_eliminar' pregunta.id %}?from_estacion={{ estacion.id }}" 
+                                           class="btn btn-sm btn-danger" title="Eliminar">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-3">
+                        <i class="fas fa-inbox fa-2x mb-2"></i>
+                        <p>Esta estación no tiene preguntas aún</p>
+                    </div>
+                {% endif %}
+                <div class="mt-3">
+                    <a href="{% url 'admin_pregunta_crear' %}?estacion={{ estacion.id }}" class="btn btn-success">
+                        <i class="fas fa-plus"></i> Añadir Pregunta
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header bg-info text-white text-center">
+                Información
+            </div>
+            <div class="card-body">
+                <h6><i class="fas fa-qrcode"></i> Código QR</h6>
+                <p class="small">
+                    {% if estacion %}
+                        El código QR se generó automáticamente. Los visitantes pueden escanearlo para acceder al quiz de esta estación.
+                        {% if estacion.codigoQR %}
+                        <div class="text-center mt-3">
+                            <img src="{{ estacion.codigoQR.url }}" alt="QR" class="img-fluid" style="max-width: 200px;">
+                        </div>
+                        {% endif %}
+                    {% else %}
+                        Al crear la estación, se generará automáticamente un código QR único que los visitantes podrán escanear.
+                    {% endif %}
+                </p>
+                
+                <hr>
+                
+                <h6><i class="fas fa-lightbulb"></i> Consejos</h6>
+                <ul class="small">
+                    <li>Usa nombres claros y descriptivos</li>
+                    <li>La descripción ayuda a contextualizar el contenido</li>
+                    <li>Puedes desactivar temporalmente una estación sin eliminarla</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
